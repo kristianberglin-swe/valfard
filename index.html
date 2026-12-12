@@ -108,7 +108,7 @@ function add(t,f){let b=document.createElement('button');b.textContent=t;b.oncli
 if(n===qs.length){box.innerHTML+='<h3>'+score+' av '+n+' rätt</h3>'+(miss.length?'<b>Repetera</b>'+miss.map(x=>'<p>'+x+'</p>').join(''):'<p>Alla rätt! Förklara ett svar för en kompis.</p>');add('Gör om quizet',()=>{n=score=0;miss=[];show()});return}
 let [q,a,b,c,why,fb,fc]=qs[n]
 box.innerHTML+='<h3>'+(n+1)+'. '+q+'</h3>'
-if(fb)box.insertAdjacentHTML('beforeend','<p><b>Vilket svar talar emot påståendet?</b></p>')
+if(fb)box.insertAdjacentHTML('beforeend','<p><b>Vilket är ett bra motargument?</b></p>')
 let opts=[a,b,c];for(let j=2;j>0;j--){let k=Math.floor(Math.random()*(j+1));[opts[j],opts[k]]=[opts[k],opts[j]]}
 opts.forEach(x=>add(x,()=>{
 let ok=x===a;if(ok)score++;else miss.push(why)
